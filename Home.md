@@ -1,4 +1,10 @@
-# Introduction to pyesdoc features
+# Introduction to pyesdoc
+
+## Installation
+
+```
+pip install
+```
 
 ## Setup
 
