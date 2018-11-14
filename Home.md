@@ -29,3 +29,15 @@ for i in experiments:
 # Load a document from remote archive.
 e = experiments.load_document('1pctCO2')
 ```
+
+## Encoding
+
+### JSON
+
+```
+as_json = pyesdoc.encode(e, 'json')
+assert isinstance(as_json, basestring)
+
+as_xml = pyesdoc.encode(e, 'xml')
+assert isinstance(as_xml, basestring)
+```
