@@ -1,4 +1,4 @@
-# pyesdoc notes
+# Introduction to pyesdoc features
 
 ## Setup
 
