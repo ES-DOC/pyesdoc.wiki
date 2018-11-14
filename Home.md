@@ -63,3 +63,16 @@ e.required_period = tc
 # Revalidate
 pyesdoc.is_valid(e)
 ```
+
+## I/O
+
+```
+# Set file path.
+FPATH = '~/1pctCO2.json'
+
+# Write to file system.
+pyesdoc.write(e, FPATH)
+
+# Read from file system.
+e = pyesdoc.read(FPATH)
+```
