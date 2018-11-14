@@ -32,12 +32,34 @@ e = experiments.load_document('1pctCO2')
 
 ## Encoding
 
-### JSON
-
 ```
 as_json = pyesdoc.encode(e, 'json')
 assert isinstance(as_json, basestring)
 
 as_xml = pyesdoc.encode(e, 'xml')
 assert isinstance(as_xml, basestring)
+```
+
+## Creation & Validation
+
+```
+# Is a document valid or not.
+pyesdoc.is_valid(e)
+
+# Get validation errors.
+pyesdoc.validate(e)
+
+# Temporal constraint information is missing.
+tc = pyesdoc.create(cim.TemporalConstraint, 'cmip6')
+tc.description = 'Historical, pre-Industrial to present'
+tc.name = '1850-2014 165yrs'
+tc.canonical_name = '165yrs1850-2014'
+tc.is_conformance_info_required = False
+tc.is_conformance_requested = True
+
+# Update experiment.
+e.required_period = tc
+
+# Revalidate
+pyesdoc.is_valid(e)
 ```
